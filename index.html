@@ -4685,6 +4685,8 @@ const posterHeading=document.createElement('strong');posterHeading.textContent='
 const posterDescription=document.createElement('p');posterDescription.textContent='Deze poster verschijnt in je Filmwinkel als je de film bewaart.';
 posterInfo.append(posterHeading,posterDescription);posterPreview.append(posterImage,posterInfo);
 posterInput.closest('label').after(posterPreview);
+const formPosterButton=document.createElement('button');formPosterButton.type='button';formPosterButton.className='fw-change-poster';formPosterButton.textContent='✎ Poster wijzigen';posterPreview.after(formPosterButton);
+formPosterButton.onclick=()=>{const title=form.elements.title.value.trim();if(!title){form.elements.title.focus();$('fwTmdbStatus').textContent='Vul eerst een filmtitel in.';return;}chooseShopPoster({title,year:form.elements.year.value||null},url=>{posterInput.value=url;updatePosterPreview();$('fwTmdbResults').hidden=true;$('fwTmdbResults').replaceChildren();$('fwTmdbStatus').textContent='✓ Nieuwe poster gekozen.';});};
 function updatePosterPreview(){
  const url=String(posterInput.value||'').trim();
  if(!/^https:\/\/[^\s/]+\/\S+$/i.test(url)){
@@ -4815,13 +4817,14 @@ function shopOpen(x,storesOnly=false,fullPage=false,origin=null,fromHistory=fals
  window.scrollTo({top:0,behavior:'instant'});
 }
 
-async function chooseShopPoster(x){
+async function chooseShopPoster(x,onSelect){
  if(!admin())return;
  let overlay=document.getElementById('fwPosterPicker');
  if(overlay)overlay.remove();
- overlay=document.createElement('div');overlay.id='fwPosterPicker';overlay.className='fw-poster-picker';
+ overlay=document.createElement(onSelect?'dialog':'div');overlay.id='fwPosterPicker';overlay.className='fw-poster-picker';
  overlay.innerHTML='<div class="fw-poster-picker-box" role="dialog" aria-modal="true" aria-label="Kies een filmposter"><div class="fw-poster-picker-header"><h3>Kies een andere poster</h3><button type="button" data-close>✕ Sluiten</button></div><p class="fw-poster-picker-status">Posters ophalen bij TMDB…</p><div class="fw-poster-picker-grid"></div></div>';
  document.body.append(overlay);
+ if(onSelect){overlay.style.cssText="width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box";overlay.addEventListener("cancel",e=>{e.preventDefault();overlay.remove()});overlay.showModal();}
  const close=()=>overlay.remove();
  overlay.querySelector('[data-close]').onclick=close;
  overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
@@ -4840,6 +4843,7 @@ async function chooseShopPoster(x){
    const button=document.createElement('button');button.type='button';button.className='fw-poster-choice';
    const img=document.createElement('img');img.src='https://image.tmdb.org/t/p/w185'+path;img.alt='Alternatieve filmposter';img.loading='lazy';button.append(img);
    button.onclick=async()=>{
+    if(onSelect){onSelect(url);close();return;}
     const changed={...x,poster:url};
     items=items.map(item=>item.id===x.id?changed:item);store();render();
     close();shopOpen(changed,false,true);
