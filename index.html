@@ -4721,8 +4721,8 @@ const stores=[
  ['Bol.com','https://www.bol.com/nl/nl/s/?searchtext=','https://www.google.com/s2/favicons?domain=bol.com&sz=128'],
  ['Hagglezon','https://www.hagglezon.com/en/s/','https://www.google.com/s2/favicons?domain=hagglezon.com&sz=128'],
  ['Rarewaves','https://www.rarewaves.com/search?q=','https://www.google.com/s2/favicons?domain=rarewaves.com&sz=128'],
- ['Platomania','https://www.google.com/search?q=site%3Aplatomania.nl%20','https://www.google.com/s2/favicons?domain=platomania.nl&sz=128'],
- ['iMusic','https://www.google.com/search?q=site%3Aimusic.nl%20','https://www.google.com/s2/favicons?domain=imusic.nl&sz=128'],
+ ['Platomania','https://www.platomania.nl/search/results/?q=','https://www.google.com/s2/favicons?domain=platomania.nl&sz=128'],
+ ['iMusic','https://imusic.nl/page/search?query=','https://www.google.com/s2/favicons?domain=imusic.nl&sz=128'],
  ['Google Shopping','https://www.google.com/search?tbm=shop&q=','https://www.google.com/s2/favicons?domain=shopping.google.com&sz=128'],
  ['Marktplaats.nl','https://www.marktplaats.nl/q/','https://www.google.com/s2/favicons?domain=marktplaats.nl&sz=128'],
  ['Vinted.nl','https://www.vinted.nl/catalog?search_text=','https://www.google.com/s2/favicons?domain=vinted.nl&sz=128']
@@ -4787,7 +4787,7 @@ function shopOpen(x,storesOnly=false,fullPage=false,origin=null){
   body.querySelector('[data-buy]').onclick=()=>shopOpen(x,true,false,'shelf');
   body.querySelector('[data-page]').onclick=()=>shopOpen(x,false,true);
  }else{
-  body.innerHTML='<h3 class="fw-shop-subtitle">Waar te koop?</h3><p class="fw-shop-help">Zoek bij deze winkels naar de film. Prijzen en beschikbaarheid worden niet live gecontroleerd. De winkels openen in een nieuw tabblad. Je Filmwinkel blijft hier open.</p><div class="fw-shop-stores">'+stores.map(([name,url,logo])=>'<a class="fw-shop-store" target="_blank" rel="noopener noreferrer" href="'+esc(url+q+(name==='Marktplaats.nl'?'/':''))+'"><img src="'+esc(logo)+'" alt="" loading="lazy"><strong>'+esc(name)+'</strong><span>Bekijk aanbod ↗</span></a>').join('')+'</div>';
+  body.innerHTML='<h3 class="fw-shop-subtitle">Waar te koop?</h3><p class="fw-shop-help">Zoek bij deze winkels naar de film. Prijzen en beschikbaarheid worden niet live gecontroleerd. De winkels openen in een nieuw tabblad. Je Filmwinkel blijft hier open.</p><div class="fw-shop-stores">'+stores.map(([name,url,logo])=>'<a class="fw-shop-store" target="_blank" rel="noopener noreferrer" href="'+esc(url+(name==='Platomania'?q.replace(/blu-ray/gi,'bluray').replace(/%20/g,'+')+'&drager=':name==='iMusic'?q.replace(/%20/g,'+'):q)+(name==='Marktplaats.nl'?'/':''))+'"><img src="'+esc(logo)+'" alt="" loading="lazy"><strong>'+esc(name)+'</strong><span>Bekijk aanbod ↗</span></a>').join('')+'</div>';
  }
  giftButton(x,body);refreshGifts();
  window.scrollTo({top:0,behavior:'instant'});
