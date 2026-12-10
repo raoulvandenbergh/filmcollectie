@@ -4719,7 +4719,10 @@ let shopView=null, savedScroll=0, shopOrigin="shelf";
 const shopPanel=document.createElement('section');shopPanel.id='fwShopPanel';shopPanel.hidden=true;shelf.after(shopPanel);
 const stores=[
  ['Bol.com','https://www.bol.com/nl/nl/s/?searchtext=','https://www.google.com/s2/favicons?domain=bol.com&sz=128'],
- ['Amazon.nl','https://www.amazon.nl/s?k=','https://www.google.com/s2/favicons?domain=amazon.nl&sz=128'],
+ ['Hagglezon','https://www.hagglezon.com/en/s/','https://www.google.com/s2/favicons?domain=hagglezon.com&sz=128'],
+ ['Rarewaves','https://www.rarewaves.com/search?q=','https://www.google.com/s2/favicons?domain=rarewaves.com&sz=128'],
+ ['Platomania','https://www.platomania.nl/search?q=','https://www.google.com/s2/favicons?domain=platomania.nl&sz=128'],
+ ['iMusic','https://imusic.nl/search?query=','https://www.google.com/s2/favicons?domain=imusic.nl&sz=128'],
  ['Google Shopping','https://www.google.com/search?tbm=shop&q=','https://www.google.com/s2/favicons?domain=shopping.google.com&sz=128'],
  ['Marktplaats.nl','https://www.marktplaats.nl/q/','https://www.google.com/s2/favicons?domain=marktplaats.nl&sz=128'],
  ['Vinted.nl','https://www.vinted.nl/catalog?search_text=','https://www.google.com/s2/favicons?domain=vinted.nl&sz=128']
@@ -4765,7 +4768,8 @@ function shopOpen(x,storesOnly=false,fullPage=false,origin=null){
  if(storesOnly)shopOrigin=origin||(shopView?.fullPage?'film':'shelf');
  shopView={id:x.id,storesOnly,fullPage};shelf.hidden=true;shopPanel.hidden=false;
  document.getElementById('wishlist').classList.add('fw-detail-mode');
- const q=encodeURIComponent([x.title,x.format].filter(Boolean).join(' '));
+ const edition=String(x.edition||'').trim();
+ const q=encodeURIComponent([x.title,x.format,edition.toLowerCase()==='standaard'?'':edition].filter(Boolean).join(' '));
  const poster=x.poster&&/^https:\/\//.test(x.poster)?'<img class="fw-shop-poster" src="'+esc(x.poster)+'" alt="Filmposter">':'<div class="fw-shop-poster fw-shop-poster-empty">🎬</div>';
  const back='<button type="button" class="fw-shop-back">← '+(storesOnly?(shopOrigin==='film'?'Terug naar film':'Terug naar Filmwinkel'):fullPage?'Terug naar Filmwinkel':'Terug naar Filmwinkel')+'</button>';
  const heading='<div class="fw-shop-head">'+poster+'<div><span class="fw-shop-kicker">DE FILMWINKEL</span><h2>'+esc(x.title)+'</h2><p>'+esc([x.year,x.format,x.edition&&x.edition!=='Standaard'?x.edition:null].filter(Boolean).join(' · '))+'</p>'+(x.notes?'<p class="fw-shop-personal-note"><strong>Mijn opmerking</strong>'+esc(x.notes)+'</p>':'')+'</div></div>';
