@@ -1388,6 +1388,7 @@ function showImmediate(v){
   saveCurrentHistoryPosition();
   history.pushState({rcFilmNavigation:true,view:v,archiveIndex:v==='archiveFilm'?rcArchiveCurrent:null,filmId:v==='detail'?activeDetailId:null,returnView:v==='detail'?previous:null,scrollY:0},'');
  }
+ if(v==='wishlist'&&!navigatingBrowserHistory&&previous!==v)window.rcShopHandleHistory?.({scrollY:0});
  lastHistoryView=v;
  const current=document.querySelector('.view.active')?.id;
  if(v==='detail'&&current==='diary'){detailReturnView='diary';diaryReturnScrollY=window.scrollY;}
@@ -1433,7 +1434,8 @@ window.addEventListener('popstate',event=>{
     collectionReturnScrollY=Number(state.scrollY)||0;
     detailReturnView='collection';
    }
-   show(state.view);
+   if(state.view==='wishlist'){showImmediate('wishlist');window.rcShopHandleHistory?.(state);}
+   else showImmediate(state.view);
    if(state.view==='gaps')window.rcGapsHandleHistory?.(state);
   }
   const y=Number(state.scrollY)||0;
@@ -4762,10 +4764,30 @@ function startPurchasedFilm(x){
  timer=setTimeout(finish,window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches?950:2300);
 }
 function shopBack(){shopOrigin='shelf';shopView=null;shopPanel.hidden=true;shelf.hidden=false;document.getElementById('wishlist').classList.remove('fw-detail-mode');window.scrollTo(0,savedScroll)}
-function shopOpen(x,storesOnly=false,fullPage=false,origin=null){
+function shopNavigateBack(){
+ if(history.state?.view==='wishlist'&&history.state.shopPage){history.back();}else shopBack();
+}
+window.rcShopHandleHistory=function(state){
+ const page=state.shopPage;
+ const x=page&&items.find(item=>String(item.id)===String(page.id));
+ if(x&&(!x.purchased||admin())){savedScroll=Number(state.shopShelfScroll)||0;shopOpen(x,page.storesOnly,page.fullPage,page.origin,true);}
+ else {savedScroll=Number(state.scrollY)||0;shopBack();}
+};
+function shopOpen(x,storesOnly=false,fullPage=false,origin=null,fromHistory=false){
  if(x.purchased&&!admin())return;
- if(!shopView)savedScroll=window.scrollY;
+ if(!shopView&&!fromHistory)savedScroll=window.scrollY;
  if(storesOnly)shopOrigin=origin||(shopView?.fullPage?'film':'shelf');
+ else shopOrigin='shelf';
+ const page={id:x.id,storesOnly,fullPage,origin:shopOrigin};
+ if(!fromHistory&&history.state?.view==='wishlist'){
+  const previous=history.state.shopPage;
+  if(!previous||String(previous.id)!==String(x.id)||previous.storesOnly!==storesOnly||previous.fullPage!==fullPage){
+   saveCurrentHistoryPosition();
+   const next={rcFilmNavigation:true,view:'wishlist',shopPage:page,shopShelfScroll:savedScroll,scrollY:0};
+   if(previous&&!previous.storesOnly&&!previous.fullPage)history.replaceState(next,'');
+   else history.pushState(next,'');
+  }
+ }
  shopView={id:x.id,storesOnly,fullPage};shelf.hidden=true;shopPanel.hidden=false;
  document.getElementById('wishlist').classList.add('fw-detail-mode');
  const edition=String(x.edition||'').trim();
@@ -4774,12 +4796,12 @@ function shopOpen(x,storesOnly=false,fullPage=false,origin=null){
  const back='<button type="button" class="fw-shop-back">← '+(storesOnly?(shopOrigin==='film'?'Terug naar film':'Terug naar Filmwinkel'):fullPage?'Terug naar Filmwinkel':'Terug naar Filmwinkel')+'</button>';
  const heading='<div class="fw-shop-head">'+poster+'<div><span class="fw-shop-kicker">DE FILMWINKEL</span><h2>'+esc(x.title)+'</h2><p>'+esc([x.year,x.format,x.edition&&x.edition!=='Standaard'?x.edition:null].filter(Boolean).join(' · '))+'</p>'+(x.notes?'<p class="fw-shop-personal-note"><strong>Mijn opmerking</strong>'+esc(x.notes)+'</p>':'')+'</div></div>';
  shopPanel.innerHTML=back+(fullPage?'':heading)+'<div id="fwShopBody"></div>';
- shopPanel.querySelector('.fw-shop-back').onclick=()=>storesOnly?(shopOrigin==='film'?shopOpen(x,false,true):shopBack()):shopBack();
+ shopPanel.querySelector('.fw-shop-back').onclick=shopNavigateBack;
  const body=shopPanel.querySelector('#fwShopBody');
  if(fullPage){
   body.innerHTML='<div class="fw-feature-layout"><div class="fw-feature-poster">'+poster+(admin()?'<button type="button" class="fw-change-poster" data-poster>✎ Poster wijzigen</button>':'')+'</div><div class="fw-feature-main"><div class="film-kicker">DE FILMWINKEL · FILMPAGINA</div><h2 class="fw-feature-title">'+esc(x.title)+(x.year?' <span>('+esc(x.year)+')</span>':'')+'</h2>'+(x.notes?'<p class="fw-shop-personal-note fw-shop-personal-note-full"><strong>Mijn opmerking</strong>'+esc(x.notes)+'</p>':'')+'<div class="fw-full-actions"><button type="button" data-buy>Waar te koop?</button><button type="button" data-return>Terug naar Filmwinkel</button></div><div class="rc-gaps-detail-links fw-shop-external-links" aria-label="Film op IMDb en Letterboxd"><span data-fw-letterboxd><span class="rating-logo lb"><span style="color:#ff8000">●</span><span style="color:#00e054">●</span><span style="color:#40bcf4">●</span> Letterboxd</span> · Ophalen…</span><span data-fw-imdb><span class="rating-logo imdb">IMDb</span> · Ophalen…</span></div><section class="fw-feature-section"><h3>Over de film</h3><p data-overview>Filmgegevens ophalen via TMDB…</p></section><section class="fw-feature-section"><h3>Regisseur</h3><div data-director>Wordt opgehaald…</div></section><section class="fw-feature-section"><h3>Acteurs</h3><div class="fw-feature-cast" data-cast>Worden opgehaald…</div></section></div><aside class="fw-feature-trailer"><h3>Trailer</h3><div class="fw-feature-video" data-trailer>Trailer wordt opgehaald…</div></aside></div>';
   body.querySelector('[data-buy]').onclick=()=>shopOpen(x,true,false,'film');
-  body.querySelector('[data-return]').onclick=shopBack;
+  body.querySelector('[data-return]').onclick=shopNavigateBack;
   body.querySelector('[data-poster]')?.addEventListener('click',()=>chooseShopPoster(x));
   loadShopMetadata(x,body);
  }else if(!storesOnly){
