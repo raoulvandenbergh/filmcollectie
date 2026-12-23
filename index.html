@@ -5352,7 +5352,7 @@ setInterval(()=>{if(!document.hidden&&giftView.classList.contains('active')&&!ad
   }
   let list=document.getElementById('rcExistingEditionTypes');
   if(!list){list=document.createElement('datalist');list.id='rcExistingEditionTypes';document.body.appendChild(list)}
-  const values=["Standaard", "Standaard Slipcover", "Standaard Set", "Steelbook", "Box-Set", "Digi-Pack", "Digi-Book", "Limited Edition", "Limited Edition Slipcover", "Limited Edition Steelbook", "Limited Edition Box-Set", "Limited Edition Digi-Pack"];
+  const values=["Standaard", "Standaard Slipcover", "Standaard Set", "Steelbook", "Box-Set", "Digi-Pack", "Digi-Book", "Limited Edition", "Limited Edition Slipcover", "Limited Edition Slipcase", "Limited Edition Box", "Limited Edition Steelbook", "Limited Edition Box-Set", "Limited Edition Digi-Pack"];
   list.replaceChildren(...values.map(v=>{const opt=document.createElement('option');opt.value=v;return opt}));
   document.querySelectorAll('#newFilmEditions .edition-type').forEach(input=>{input.setAttribute('list','rcExistingEditionTypes');input.setAttribute('autocomplete','off')});
  }
@@ -5567,7 +5567,7 @@ async function rcLoadFilmTrivia(f){
 </style>
 <script id="rc-pretty-edition-controls-script">
 (()=>{
- const choices=['Standaard','Standaard Slipcover','Standaard Set','Steelbook','Box-Set','Digi-Pack','Digi-Book','Limited Edition','Limited Edition Slipcover','Limited Edition Steelbook','Limited Edition Box-Set','Limited Edition Digi-Pack'];
+ const choices=['Standaard','Standaard Slipcover','Standaard Set','Steelbook','Box-Set','Digi-Pack','Digi-Book','Limited Edition','Limited Edition Slipcover','Limited Edition Slipcase','Limited Edition Box','Limited Edition Steelbook','Limited Edition Box-Set','Limited Edition Digi-Pack'];
  const formats=['Blu-ray','4K','4K + Blu-ray','DVD'];
  function enhance(row){
   const select=row.querySelector('select.edition-format');
