@@ -1278,14 +1278,26 @@ window.rcPersistentCache = (()=>{
 </style>
 <style>
 .rc-daughter-form{margin:17px 0 7px;padding:13px;border:1px solid #6d5940;border-radius:10px;background:#102622}
-#addFilmDialog .rc-daughter-form label,.rc-daughter-filter{display:flex;align-items:flex-start;gap:10px;margin:0;color:#e3c69a;cursor:pointer;text-align:left}
-#addFilmDialog .rc-daughter-form input[type=checkbox],.rc-daughter-filter input[type=checkbox]{appearance:auto;accent-color:#c5a36d;display:block;width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;padding:0;cursor:pointer}
-.rc-daughter-form strong,.rc-daughter-filter strong{display:block;font-size:13px;line-height:1.35}
-.rc-daughter-form small,.rc-daughter-filter small{display:block;font-size:11px;line-height:1.4;margin-top:3px;color:#b5c3b8;font-weight:400}
-.rc-daughter-filter{border-top:1px solid #806c495c;margin-top:6px;padding:10px 8px 7px}
-.rc-daughter-filter:has(input:disabled){opacity:.6;cursor:not-allowed}
+#addFilmDialog .rc-daughter-form label{display:flex;align-items:flex-start;gap:10px;margin:0;color:#e3c69a;cursor:pointer;text-align:left}
+#addFilmDialog .rc-daughter-form input[type=checkbox]{appearance:auto!important;accent-color:#c5a36d;display:block!important;box-sizing:border-box!important;width:18px!important;min-width:18px!important;max-width:18px!important;height:18px!important;min-height:18px!important;max-height:18px!important;flex:0 0 18px!important;margin:2px 0 0!important;padding:0!important;cursor:pointer}
+.rc-daughter-form strong{display:block;font-size:13px;line-height:1.35}
+.rc-daughter-form small{display:block;font-size:11px;line-height:1.4;margin-top:3px;color:#b5c3b8;font-weight:400}
+#collection .toolbar .rc-filter-wrap-discFilter .rc-filter-popover{width:max(100%,268px);max-width:calc(100vw - 24px);max-height:none;overflow:visible}
+#collection .toolbar .rc-daughter-filter-footer{border-top:1px solid #806c496b;margin-top:6px;padding:6px 0 0;width:100%;box-sizing:border-box}
+#collection .toolbar button.rc-daughter-filter{display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;align-items:start;gap:9px;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:9px 8px!important;background:transparent!important;border:1px solid transparent!important;box-sizing:border-box!important;text-align:left;white-space:normal!important;color:#eadac0!important;cursor:pointer}
+#collection .toolbar button.rc-daughter-filter:hover:not(:disabled),#collection .toolbar button.rc-daughter-filter:focus-visible{background:#214536!important;border-color:#58705b!important}
+#collection .toolbar button.rc-daughter-filter:disabled{opacity:.6;cursor:not-allowed}
+#collection .toolbar .rc-daughter-filter-mark{display:grid;place-items:center;width:18px;height:18px;box-sizing:border-box;border:1px solid #a68b61;border-radius:4px;background:#102922;margin-top:1px;color:#14251e;font-size:14px;line-height:1;font-weight:800}
+#collection .toolbar button.rc-daughter-filter[aria-checked="true"] .rc-daughter-filter-mark{background:#dabd89;border-color:#dabd89}
+#collection .toolbar button.rc-daughter-filter[aria-checked="true"] .rc-daughter-filter-mark::after{content:'✓'}
+#collection .toolbar .rc-daughter-filter-copy{min-width:0;white-space:normal;overflow-wrap:break-word}
+#collection .toolbar .rc-daughter-filter-copy strong{display:block;font-size:13px;line-height:1.35;color:#f0dfc0}
+#collection .toolbar .rc-daughter-filter-hint{display:block;font-size:11px;line-height:1.4;margin-top:4px;color:#b5c3b8;font-weight:400}
+#collection .toolbar button.rc-daughter-box-btn[hidden]{display:none!important}
+#collection .toolbar button.rc-daughter-box-btn{display:block;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;box-sizing:border-box;padding:8px!important;margin:4px 0 0!important;font-size:12px!important;font-weight:600;white-space:normal!important;text-align:center;background:#15372c!important;color:#e6c89a!important;border:1px solid #796746!important;border-radius:7px!important;cursor:pointer}
+#collection .toolbar button.rc-daughter-box-btn:hover{background:#254837!important}
+#collection .toolbar .rc-filter-trigger.rc-daughter-filter-active{border-color:#d6b77f!important;color:#f5dcad!important}
 .rc-filter-trigger.rc-daughter-filter-active .rc-filter-caret::before{content:'•';margin-right:4px;color:#e7c384}
-.rc-filter-wrap-discFilter .rc-filter-popover{width:max(100%,242px)}
 @media(min-width:900px){.rc-filter-wrap-discFilter .rc-filter-popover{left:auto;right:0}}
 .rc-set-daughter-tools[hidden]{display:none!important}
 .rc-set-daughter-tools{padding:10px 12px;border:1px solid #796746;border-radius:9px;background:#122d25;margin:12px 0}
@@ -1325,7 +1337,7 @@ window.rcPersistentCache = (()=>{
 <details id="rcPriorDiary" style="margin:18px 0;border:1px solid #6d5940;border-radius:10px;padding:14px;background:#102622"><summary style="cursor:pointer;color:#d3ae78;font-weight:700">Eerdere kijkbeurten · Letterboxd</summary><p class="add-film-note">Importeer eerdere streaming- en bioscoopbezoeken. Fysieke kijkbeurten worden niet automatisch aan je nieuwe disc gekoppeld.</p><div id="rcDiaryRows"></div><div class="add-film-actions"><button type="button" id="rcDiaryFind">Letterboxd zoeken</button><button type="button" id="rcDiaryAdd">＋ Handmatig toevoegen</button><button type="button" id="rcDiaryUpload">Archief bijwerken (CSV)</button><input type="file" id="rcDiaryFile" accept=".csv" hidden style="display:none"></div><p id="rcDiaryStatus" class="add-film-note" aria-live="polite"></p></details><label for="newFilmCast">Acteurs (optioneel)</label><textarea id="newFilmCast" placeholder="Acteur 1 | Acteur 2"></textarea>
 <h3>🎞️ Versies / cuts</h3><p class="add-film-note">De normale versie krijgt automatisch de filmtitel en standaard speelduur. Je kunt beide wijzigen en met + een extra cut toevoegen.</p><div id="newFilmCuts"></div><button type="button" id="addNewCut" class="add-row-btn">＋ Extra versie / cut</button>
 <h3>💿 Mijn fysieke uitgaven</h3><p class="add-film-note">Vul je eigen uitgave(n) in. Een extra uitgave kun je toevoegen met +.</p><div id="newFilmEditions"></div><button type="button" id="addNewEdition" class="add-row-btn">＋ Extra fysieke uitgave</button>
-<div class="rc-daughter-form"><label for="newFilmForDaughter"><input type="checkbox" id="newFilmForDaughter" disabled><span><strong>Film voor mijn dochter</strong><small id="rcDaughterFormHint">Kan worden verborgen bij nog niet afgespeelde discs.</small></span></label></div>
+<div class="rc-daughter-form"><label for="newFilmForDaughter"><input type="checkbox" id="newFilmForDaughter" disabled><span><strong>Film voor mijn dochter</strong><small id="rcDaughterFormHint">Kan worden verborgen met het filter voor films van je dochter.</small></span></label></div>
 <div class="add-film-actions"><button type="button" id="cancelNewFilm">Annuleren</button><button type="button" class="primary" id="saveNewFilm">Film opslaan in collectie</button></div><div id="newFilmStatus" class="add-film-status" role="status" aria-live="polite"></div></div></div><div id="adminDialog" class="admin-dialog" hidden><form id="adminForm" class="admin-card"><button type="button" id="adminClose" class="admin-close" aria-label="Sluiten">✕</button><h2>Beheerderslogin</h2><p class="muted">Alleen voor het beheren van deze filmcollectie.</p><div id="adminSignedOut"><label for="adminEmail">E-mailadres</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="E-mailadres"><label for="adminPassword">Wachtwoord</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Wachtwoord"><button id="adminSubmit" type="submit">Inloggen</button></div><div id="adminSignedIn" hidden><p>✓ Je bent ingelogd als beheerder.</p><button id="adminLogout" type="button">Uitloggen</button></div><p id="adminStatus" aria-live="polite"></p></form></div><script>
 /* RC Sound/HDR: helpers beschikbaar voor het laden en tonen van de collectie. */
 function rcArray(value){
@@ -1511,7 +1523,7 @@ const RC_DAUGHTER_FILTER_KEY='rcHideDaughterDiscsV1';
 let rcHideDaughterDiscs=false;
 let rcDaughterColumnSupported=false;
 try{rcHideDaughterDiscs=localStorage.getItem(RC_DAUGHTER_FILTER_KEY)==='true';}catch(_){}
-function rcDaughterFilterActive(mode){return rcDaughterColumnSupported && rcHideDaughterDiscs && (mode==='unseen'||mode==='cuts');}
+function rcDaughterFilterActive(){return rcDaughterColumnSupported && rcHideDaughterDiscs;}
 function rcDaughterFilterMatches(f,mode){return !rcDaughterFilterActive(mode)||f._forDaughter!==true;}
 function rcSetDaughterFilter(value){
  rcHideDaughterDiscs=Boolean(value);
@@ -3320,7 +3332,7 @@ for(const id of ['exportWatches','backupTest','restoreTest','resetTest']){
  const el=document.getElementById(id);if(el)el.hidden=true;
 }
 
-document.getElementById('clearFilters').addEventListener('click',()=>{for(const id of ['search','genre','format','watched','discFilter','sort']){const el=document.getElementById(id);if(el)el.value=id==='sort'?'title':'';}rcCollectionFriend='';rcCrewFilter=null;rcPersonFilterActive=false;rcTechnicalFilter=null;selectedCountry='';activeLabel='';for(const id of ['personFilterBanner','countryFilterBanner']){const el=document.getElementById(id);if(el)el.hidden=true;}clearTimeout(rcSearchTimer);window.rcExtraFiltersReset?.(false);if(typeof render==='function')render();document.getElementById('search').focus();});
+document.getElementById('clearFilters').addEventListener('click',()=>{rcSetDaughterFilter(false);for(const id of ['search','genre','format','watched','discFilter','sort']){const el=document.getElementById(id);if(el)el.value=id==='sort'?'title':'';}rcCollectionFriend='';rcCrewFilter=null;rcPersonFilterActive=false;rcTechnicalFilter=null;selectedCountry='';activeLabel='';for(const id of ['personFilterBanner','countryFilterBanner']){const el=document.getElementById(id);if(el)el.hidden=true;}clearTimeout(rcSearchTimer);window.rcExtraFiltersReset?.(false);if(typeof render==='function')render();document.getElementById('search').focus();});
 
 /* v40 — Supabase Auth login. Public browsing stays anonymous. */
 let adminSession=null;
@@ -3329,6 +3341,7 @@ const adminStatus=document.getElementById('adminStatus');
 function setAdminUI(){
  const signedIn=!!adminSession;
  window.__filmAdminSignedIn=signedIn;
+ window.rcRefreshDaughterPicker?.();
  rcFriendsLoad();
  document.getElementById('adminSignedIn').hidden=!signedIn;
  document.getElementById('adminSignedOut').hidden=signedIn;
@@ -3874,7 +3887,7 @@ function addEdition(existing=null){
  function diarySelected(){return [...el('rcDiaryRows').children].filter(r=>r.querySelector('.rc-d-use').checked).map(r=>{const get=k=>r.querySelector('.rc-d-'+k).value;const date=get('date'),rating=get('rating'),method=get('method');if(!date||!method||rating!==''&&(!Number.isFinite(Number(rating))||Number(rating)<0||Number(rating)>10))throw Error('Controleer datum, rating en kijkwijze van de geselecteerde kijkbeurten.');return {uri:r.dataset.uri,date,rating:rating===''?null:Number(rating),method,location:get('location')};});}
  async function diarySave(items,filmId,title,year,token){if(!items.length)return;const existing=await adminRest('watch_history','GET',null,token,'?select=id,film_id,film_title,film_year,watched_on,watched_format,import_source&film_year=eq.'+year);const records=[];for(const r of items){const source=r.uri?'letterboxd-'+r.uri:'prior-'+crypto.randomUUID();if(existing.some(x=>x.import_source===source||((String(x.film_id)===String(filmId)||String(x.film_title).toLowerCase()===title.toLowerCase())&&x.watched_on===r.date&&x.watched_format===r.method))||records.some(x=>x.import_source===source||x.watched_on===r.date&&x.watched_format===r.method))continue;records.push({film_id:filmId,film_title:title,film_year:year,watched_on:r.date,rating:r.rating,edition_id:null,watched_format:r.method,watched_edition:r.location||null,watched_label:null,watched_cut:null,import_source:source});}if(records.length)await adminRest('watch_history','POST',records,token);}
 
- function reset(){++diarySeq;clearTimeout(diaryTimer);el("rcDiaryRows").replaceChildren();el("rcPriorDiary").open=false;diaryStatus().textContent="";explicitEditionRemovals.clear();editingId=null;priorWatchesTouched=false;purchasedWishlistId=null;purchasedPoster='';el('addFilmTitle').textContent='＋ Film toevoegen';el('saveNewFilm').textContent='Film opslaan in collectie';lookupInfo=null;window.__rcLatestLookup=null;for(const id of ['newFilmTitle','newFilmYear','newFilmDirector','newFilmGenres','newFilmRuntime','newFilmLanguage','newFilmSubtitles','newFilmImdb','newFilmMyRating','newFilmLetterboxd','newFilmCast'])el(id).value='';el('newFilmPriorWatches').value='0';el('newFilmForDaughter').checked=false;el('newFilmForDaughter').disabled=!rcDaughterColumnSupported;el('rcDaughterFormHint').textContent=rcDaughterColumnSupported?'Kan worden verborgen bij nog niet afgespeelde discs en cuts.':'Voer eerst de bijgeleverde SQL uit in Supabase en vernieuw de pagina.';el('newFilmCuts').innerHTML='';el('newFilmEditions').innerHTML='';addCut();addEdition();status.textContent='';}
+ function reset(){++diarySeq;clearTimeout(diaryTimer);el("rcDiaryRows").replaceChildren();el("rcPriorDiary").open=false;diaryStatus().textContent="";explicitEditionRemovals.clear();editingId=null;priorWatchesTouched=false;purchasedWishlistId=null;purchasedPoster='';el('addFilmTitle').textContent='＋ Film toevoegen';el('saveNewFilm').textContent='Film opslaan in collectie';lookupInfo=null;window.__rcLatestLookup=null;for(const id of ['newFilmTitle','newFilmYear','newFilmDirector','newFilmGenres','newFilmRuntime','newFilmLanguage','newFilmSubtitles','newFilmImdb','newFilmMyRating','newFilmLetterboxd','newFilmCast'])el(id).value='';el('newFilmPriorWatches').value='0';el('newFilmForDaughter').checked=false;el('newFilmForDaughter').disabled=!rcDaughterColumnSupported;el('rcDaughterFormHint').textContent=rcDaughterColumnSupported?'Kan worden verborgen in je collectie met het filter bij Discs.':'Voer eerst de bijgeleverde SQL uit in Supabase en vernieuw de pagina.';el('newFilmCuts').innerHTML='';el('newFilmEditions').innerHTML='';addCut();addEdition();status.textContent='';}
  function close(){dlg.hidden=true;purchasedWishlistId=null;purchasedPoster='';}
  el('addFilmButton').onclick=()=>{if(!adminSession)return;reset();dlg.hidden=false;el('newFilmTitle').focus()};
  // Filmwinkel -> Collectie: gebruik hetzelfde formulier en bewaar de wens
@@ -6363,6 +6376,16 @@ render();
     renderOverviewMovies();
     overview.hidden = false;
   }
+  window.rcDaughterChooseBoxset=async()=>{
+    if(!adminSession||!rcDaughterColumnSupported||!isReady())return;
+    const sets=records().map(set=>({set,count:moviesForSet(set.id).length})).filter(x=>x.count>0)
+      .sort((a,b)=>a.set.name.localeCompare(b.set.name,'nl'));
+    if(!sets.length){await rcSiteDialog('alert','Er zijn nog geen films aan een box-set gekoppeld.');return;}
+    const pick=await rcSiteDialog('prompt','Kies de box-set waarvan je films wilt markeren.','1',sets.map(x=>x.set.name+' ('+x.count+' films)'));
+    if(pick===null||!adminSession)return;
+    const selected=sets[Number(pick)-1];
+    if(selected)openOverview(selected.set.id);
+  };
   function closeOverview() {
     if(orderSaving||daughterSaving)return;
     overview.hidden = true;
@@ -6714,7 +6737,7 @@ render();
     list.className = 'rc-filter-list';
     panel.appendChild(list);
     wrapper.append(button,panel);
-    const picker = {select,button,panel,list,current,search:null,daughterToggle:null,daughterHint:null};
+    const picker = {select,button,panel,list,current,search:null,daughterToggle:null,daughterHint:null,daughterBoxButton:null};
     pickers.push(picker);
     function sync(){
       const options = [...select.options];
@@ -6727,11 +6750,20 @@ render();
         button.classList.toggle('rc-daughter-filter-active',active);
         button.title=active?'Films voor mijn dochter worden verborgen':'';
         button.setAttribute('aria-label','Filter discs'+(active?', films voor mijn dochter verborgen':''));
-        if(picker.daughterToggle){
-          picker.daughterToggle.checked=rcHideDaughterDiscs;
-          picker.daughterToggle.disabled=!rcDaughterColumnSupported;
-          picker.daughterHint.textContent=rcDaughterColumnSupported?'Bij nog niet afgespeelde discs en cuts.':'Beschikbaar na de database-update.';
-        }
+        refreshDaughterControls();
+      }
+      function refreshDaughterControls(){
+        if(!picker.daughterToggle)return;
+        const marked=DATA.films.filter(f=>f._forDaughter===true).length;
+        picker.daughterToggle.setAttribute('aria-checked',String(rcHideDaughterDiscs&&rcDaughterColumnSupported));
+        picker.daughterToggle.disabled=!rcDaughterColumnSupported;
+        picker.daughterHint.textContent=rcDaughterColumnSupported
+          ? (marked===0?'Nog geen films gemarkeerd.':marked+' film'+(marked===1?'':'s')+' gemarkeerd in je collectie.')
+          : 'Voer eerst de SQL-update uit in Supabase.';
+        if(picker.daughterBoxButton)picker.daughterBoxButton.hidden=!(window.__filmAdminSignedIn===true&&rcDaughterColumnSupported&&window.__rcPhysicalSetsReady===true);
+      }
+      if(select.id==='discFilter'){
+        window.rcRefreshDaughterPicker=refreshDaughterControls;
       }
       const optionHash = options.map(o => o.value + '|' + o.textContent + (select.id === 'rcFilterFriend' ? '|' + (rcFriendProfiles.get(o.value)||'') : '')).join('\u001f');
       if(picker.optionsHash === optionHash && picker.lastValue === select.value)return;
@@ -6773,16 +6805,21 @@ render();
       panel.appendChild(choices);
       picker.list = choices;
       if(select.id==='discFilter'){
-        const footer=document.createElement('label');
-        footer.className='rc-daughter-filter';
-        const check=document.createElement('input');check.type='checkbox';check.id='rcHideDaughterDiscs';
-        check.checked=rcHideDaughterDiscs;check.disabled=!rcDaughterColumnSupported;
-        const copy=document.createElement('span');
+        const footer=document.createElement('div');footer.className='rc-daughter-filter-footer';
+        const check=document.createElement('button');check.type='button';check.id='rcHideDaughterDiscs';
+        check.className='rc-daughter-filter';check.setAttribute('role','checkbox');
+        const mark=document.createElement('span');mark.className='rc-daughter-filter-mark';mark.setAttribute('aria-hidden','true');
+        const copy=document.createElement('span');copy.className='rc-daughter-filter-copy';
         const name=document.createElement('strong');name.textContent='Films voor mijn dochter verbergen';
-        const hint=document.createElement('small');hint.textContent=rcDaughterColumnSupported?'Bij nog niet afgespeelde discs en cuts.':'Beschikbaar na de database-update.';
-        copy.append(name,hint);footer.append(check,copy);panel.append(footer);
-        picker.daughterToggle=check;picker.daughterHint=hint;
-        check.addEventListener('change',()=>{rcSetDaughterFilter(check.checked);render();});
+        const hint=document.createElement('small');hint.className='rc-daughter-filter-hint';hint.setAttribute('aria-live','polite');
+        copy.append(name,hint);check.append(mark,copy);footer.append(check);
+        const box=document.createElement('button');box.type='button';box.className='rc-daughter-box-btn';
+        box.textContent='Box-set markeren…';box.hidden=true;
+        box.onclick=()=>{closePicker(picker);window.rcDaughterChooseBoxset?.();};
+        footer.append(box);panel.append(footer);
+        picker.daughterToggle=check;picker.daughterHint=hint;picker.daughterBoxButton=box;
+        refreshDaughterControls();
+        check.addEventListener('click',()=>{if(!check.disabled){rcSetDaughterFilter(!rcHideDaughterDiscs);render();}});
       }
       if(picker.search){
         const filter = () => {
